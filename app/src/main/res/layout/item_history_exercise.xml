@@ -30,10 +30,8 @@
         android:layout_height="wrap_content"
         android:textSize="13sp"
         android:alpha="0.7"
-        android:inputType="textMultiLine"
-        android:maxLines="3"
-        android:layout_marginStart="8dp"
-        android:gravity="end"
+        android:inputType="textNoSuggestions"
+        android:importantForAutofill="no"
         android:text="80 кг × 10 × 4" />
 
 </LinearLayout>

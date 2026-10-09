@@ -36,7 +36,7 @@
 
     </LinearLayout>
 
-    <!-- Обёртка с весом: список упражнений занимает всё оставшееся место -->
+    <!-- ⚠️ ВЕРНУЛИ: список упражнений (занимает всё свободное место) -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -57,10 +57,28 @@
             android:padding="32dp"
             android:gravity="center"
             android:textSize="16sp"
+            android:alpha="0.6"
             android:text="Нет упражнений.\nНажмите «+ Упражнение», чтобы выбрать из справочника."
             android:visibility="gone" />
 
     </FrameLayout>
 
+    <!-- Нижний блок с кнопкой «Очистить добавку» -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:gravity="end">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_clear_custom"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Очистить добавку"
+            android:textSize="14sp" />
+
+    </LinearLayout>
 
 </LinearLayout>
