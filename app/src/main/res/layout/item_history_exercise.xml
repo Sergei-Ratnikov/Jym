@@ -12,16 +12,19 @@
         android:layout_width="20dp"
         android:layout_height="wrap_content"
         android:textSize="14sp"
-        android:text="✓" />
+        android:visibility="gone" />
 
-    <TextView
-        android:id="@+id/text_name"
+    <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
+        android:orientation="vertical">
+    <TextView
+        android:id="@+id/text_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:textSize="14sp"
         android:inputType="textMultiLine"
-        android:maxLines="3"
         android:text="Жим лежа" />
 
     <TextView
@@ -34,4 +37,5 @@
         android:importantForAutofill="no"
         android:text="80 кг × 10 × 4" />
 
+    </LinearLayout>
 </LinearLayout>

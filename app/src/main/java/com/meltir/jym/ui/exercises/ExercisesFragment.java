@@ -151,11 +151,20 @@ public class ExercisesFragment extends Fragment implements ExercisesAdapter.List
                                         Toast.LENGTH_SHORT).show();
                                 return;
                             }
-                            exercise.name = name;
+                            // Копия: при отказе исходный объект в списке не меняется.
+                            com.meltir.jym.data.entity.Exercise changed =
+                                    new com.meltir.jym.data.entity.Exercise(name, exercise.type);
+                            changed.id = exercise.id;
+                            changed.archived = exercise.archived;
                             if (!has) {
-                                exercise.type = spinner.getSelectedItemPosition() + 1;
+                                changed.type = spinner.getSelectedItemPosition() + 1;
                             }
-                            viewModel.updateExercise(exercise);
+                            android.content.Context app = requireContext().getApplicationContext();
+                            android.app.Activity activity = requireActivity();
+                            viewModel.updateExercise(changed, success -> {
+                                if (!success) activity.runOnUiThread(() -> Toast.makeText(app,
+                                        "Такое упражнение уже есть", Toast.LENGTH_SHORT).show());
+                            });
                         })
                         .setNegativeButton("Отмена", null)
                         .show();

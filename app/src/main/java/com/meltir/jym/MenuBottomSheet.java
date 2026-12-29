@@ -52,7 +52,19 @@ public class MenuBottomSheet extends BottomSheetDialogFragment {
         bindItem(view, R.id.menu_history, MainActivity.Screen.HISTORY);
         bindItem(view, R.id.menu_statistics, MainActivity.Screen.STATISTICS);
 
+        bindItem(view, R.id.menu_archive, MainActivity.Screen.ARCHIVE);
+
         return view;
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        // Открываем меню сразу целиком (важно при крупном шрифте).
+        com.google.android.material.bottomsheet.BottomSheetBehavior<?> b =
+                ((com.google.android.material.bottomsheet.BottomSheetDialog) requireDialog()).getBehavior();
+        b.setSkipCollapsed(true);
+        b.setState(com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED);
     }
 
     /**

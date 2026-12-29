@@ -67,11 +67,14 @@ public class ExerciseItem {
      * Заполнить значения из прошлой записи (WorkoutExercise).
      * Если прошлой записи нет — оставляем всё null.
      */
+    // Образец из прошлой тренировки: показывается серым, но не сохраняется.
+    public Integer hintSets;
+
     public void applyLastValues(WorkoutExercise last) {
         if (last == null) return;
         this.weight = last.weight;
         this.reps = last.reps;
-        this.setsCount = last.setsCount;
+        this.hintSets = last.setsCount;
         this.timeSeconds = last.timeSeconds;
         this.distanceMeters = last.distanceMeters;
         this.level = last.level;

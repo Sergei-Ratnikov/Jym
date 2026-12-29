@@ -43,8 +43,8 @@ public class ExercisesViewModel extends AndroidViewModel {
         repository.addExercise(name, type, callback);
     }
 
-    public void updateExercise(Exercise exercise) {
-        repository.updateExercise(exercise);
+    public void updateExercise(Exercise exercise, Repository.Callback<Boolean> callback) {
+        repository.updateExercise(exercise, callback);
     }
 
     /**

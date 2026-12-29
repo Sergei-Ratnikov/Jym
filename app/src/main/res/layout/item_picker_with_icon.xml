@@ -24,7 +24,6 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:textSize="16sp"
-        android:maxLines="3"
         android:text="Название упражнения" />
 
 </LinearLayout>

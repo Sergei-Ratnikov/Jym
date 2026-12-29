@@ -47,7 +47,7 @@
         android:visibility="gone">
 
         <!-- Тип 1: вес + повторы + подходы -->
-        <LinearLayout
+        <com.meltir.jym.util.WrapLayout
             android:id="@+id/fields_type1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -57,7 +57,8 @@
 
             <EditText
                 android:id="@+id/edit_weight"
-                android:layout_width="50dp"
+                android:layout_width="wrap_content"
+                android:minWidth="50dp"
                 android:layout_height="wrap_content"
                 android:inputType="number"
                 android:textSize="14sp"
@@ -71,7 +72,8 @@
 
             <EditText
                 android:id="@+id/edit_reps"
-                android:layout_width="45dp"
+                android:layout_width="wrap_content"
+                android:minWidth="45dp"
                 android:layout_height="wrap_content"
                 android:inputType="number"
                 android:textSize="14sp"
@@ -85,7 +87,8 @@
 
             <EditText
                 android:id="@+id/edit_sets"
-                android:layout_width="45dp"
+                android:layout_width="wrap_content"
+                android:minWidth="45dp"
                 android:layout_height="wrap_content"
                 android:inputType="number"
                 android:maxLength="2"
@@ -102,7 +105,7 @@
                 android:src="@android:drawable/ic_input_add"
                 android:contentDescription="+1 подход" />
 
-        </LinearLayout>
+        </com.meltir.jym.util.WrapLayout>
 
 
         <!-- Тип 2: список подходов (по 3 в строке) -->
@@ -146,7 +149,7 @@
 
 
         <!-- Тип 3: время (мин.:сек) + подходы -->
-        <LinearLayout
+        <com.meltir.jym.util.WrapLayout
             android:id="@+id/fields_type3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -156,7 +159,8 @@
 
             <EditText
                 android:id="@+id/edit_time_min"
-                android:layout_width="44dp"
+                android:layout_width="wrap_content"
+                android:minWidth="44dp"
                 android:layout_height="wrap_content"
                 android:inputType="number"
                 android:maxLength="3"
@@ -171,7 +175,8 @@
 
             <EditText
                 android:id="@+id/edit_time_sec"
-                android:layout_width="44dp"
+                android:layout_width="wrap_content"
+                android:minWidth="44dp"
                 android:layout_height="wrap_content"
                 android:inputType="number"
                 android:maxLength="2"
@@ -186,7 +191,8 @@
 
             <EditText
                 android:id="@+id/edit_sets3"
-                android:layout_width="44dp"
+                android:layout_width="wrap_content"
+                android:minWidth="44dp"
                 android:layout_height="wrap_content"
                 android:inputType="number"
                 android:maxLength="2"
@@ -203,10 +209,10 @@
                 android:src="@android:drawable/ic_input_add"
                 android:contentDescription="+1 подход" />
 
-        </LinearLayout>
+        </com.meltir.jym.util.WrapLayout>
 
         <!-- Тип 4: расстояние + время (мин.:сек) + уровень -->
-        <LinearLayout
+        <com.meltir.jym.util.WrapLayout
             android:id="@+id/fields_type4"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -217,7 +223,8 @@
             <!-- 1. Расстояние -->
             <EditText
                 android:id="@+id/edit_distance"
-                android:layout_width="64dp"
+                android:layout_width="wrap_content"
+                android:minWidth="64dp"
                 android:layout_height="wrap_content"
                 android:inputType="number"
                 android:textSize="14sp"
@@ -232,7 +239,8 @@
             <!-- 2. Время: мин. + сек -->
             <EditText
                 android:id="@+id/edit_time4_min"
-                android:layout_width="44dp"
+                android:layout_width="wrap_content"
+                android:minWidth="44dp"
                 android:layout_height="wrap_content"
                 android:inputType="number"
                 android:maxLength="3"
@@ -247,7 +255,8 @@
 
             <EditText
                 android:id="@+id/edit_time4_sec"
-                android:layout_width="44dp"
+                android:layout_width="wrap_content"
+                android:minWidth="44dp"
                 android:layout_height="wrap_content"
                 android:inputType="number"
                 android:maxLength="2"
@@ -263,7 +272,8 @@
             <!-- 3. Уровень -->
             <EditText
                 android:id="@+id/edit_level"
-                android:layout_width="56dp"
+                android:layout_width="wrap_content"
+                android:minWidth="56dp"
                 android:layout_height="wrap_content"
                 android:inputType="number"
                 android:textSize="14sp"
@@ -275,7 +285,7 @@
                 android:text=" ур."
                 android:textSize="14sp" />
 
-        </LinearLayout>
+        </com.meltir.jym.util.WrapLayout>
 
     </LinearLayout>
 
@@ -287,8 +297,6 @@
         android:textSize="13sp"
         android:alpha="0.7"
         android:layout_marginTop="2dp"
-        android:maxLines="3"
-        android:ellipsize="end"
         android:visibility="gone"
         android:text="80 кг × 10 × 4" />
 

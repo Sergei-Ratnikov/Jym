@@ -35,8 +35,6 @@
                 android:layout_height="wrap_content"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:maxLines="2"
-                android:ellipsize="end"
                 android:text="—" />
 
         </LinearLayout>
@@ -71,8 +69,6 @@
             android:layout_weight="1"
             android:textSize="13sp"
             android:alpha="0.7"
-            android:maxLines="2"
-            android:ellipsize="end"
             android:text="Сделано в прошлый раз: —" />
 
         <TextView

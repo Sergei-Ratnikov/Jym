@@ -33,7 +33,6 @@
             android:paddingTop="4dp"
             android:paddingBottom="4dp"
             android:inputType="textMultiLine"
-            android:maxLines="4"
             android:text="Название" />
 
         <TextView

@@ -51,6 +51,12 @@ public interface WorkoutExerciseDao {
             "ORDER BY w.start_time DESC LIMIT 1")
     WorkoutExercise getLastValuesForExercise(int exerciseId);
 
+    @Query("SELECT we.sets_count FROM workout_exercises we " +
+            "INNER JOIN workouts w ON we.workout_id = w.id " +
+            "WHERE we.exercise_id = :exerciseId AND we.skipped = 0 AND we.sets_count IS NOT NULL " +
+            "ORDER BY w.start_time DESC LIMIT 1")
+    Integer getLastSetsCount(int exerciseId);
+
     /**
      * Уникальные ID упражнений, которые когда-либо были добавлены ВРУЧНУЮ
      * (is_custom = 1). Используется для блока "Бывало раньше".

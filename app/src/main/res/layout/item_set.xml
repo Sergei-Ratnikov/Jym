@@ -52,8 +52,6 @@
                 android:textStyle="bold"
                 android:paddingTop="4dp"
                 android:paddingBottom="4dp"
-                android:maxLines="2"
-                android:ellipsize="end"
                 android:text="Название тренировки" />
 
             <TextView

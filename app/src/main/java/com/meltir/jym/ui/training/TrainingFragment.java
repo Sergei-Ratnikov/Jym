@@ -131,9 +131,14 @@ public class TrainingFragment extends Fragment implements TrainingAdapter.Listen
     // ==============         ЗАКОНЧИТЬ               =================
     // ================================================================
     private void confirmFinish() {
+        java.util.List<String> empty = viewModel.getNamesWithoutSets();
+        String message = "Активные упражнения будут сохранены в историю";
+        if (!empty.isEmpty()) {
+            message += "\n\nНе указаны подходы:\n" + android.text.TextUtils.join("\n", empty);
+        }
         new AlertDialog.Builder(requireContext())
                 .setTitle("Завершить тренировку?")
-                .setMessage("Активные упражнения будут сохранены в историю")
+                .setMessage(message)
                 .setPositiveButton("Завершить", (d, w) -> {
                     viewModel.finishWorkout(() -> {
                         if (!isAdded()) return;

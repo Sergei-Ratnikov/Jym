@@ -358,6 +358,8 @@ public class TrainingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
                 setIfNull(weight, item.weight);
                 setIfNull(reps, item.reps);
                 setIfNull(sets, item.setsCount);
+                setHint(sets, item.hintSets);
+                setHint(sets3, item.hintSets);
                 // Тип 2: список подходов заполняем в контейнер.
                 if (item.exercise.type == 2) {
                     populateRepsContainer(item);
@@ -390,6 +392,10 @@ public class TrainingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
             name.setOnClickListener(v -> listener.onItemClick(item));
         }
 
+        private void setHint(EditText e, Integer val) {
+            if (e != null) e.setHint(val == null ? "подх." : String.valueOf(val));
+        }
+
         private void setIfNull(EditText e, Integer val) {
             if (e == null) return;
             e.setText(val == null ? "" : String.valueOf(val));
@@ -398,6 +404,11 @@ public class TrainingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         /**
          * Формирует читаемую строку значений для НЕАКТИВНОГО упражнения.
          */
+        private String shownSets(ExerciseItem item) {
+            Integer v = item.setsCount != null ? item.setsCount : item.hintSets;
+            return v == null ? "—" : String.valueOf(v);
+        }
+
         private String buildValuesText(ExerciseItem item) {
             int t = item.exercise.type;
             StringBuilder sb = new StringBuilder();
@@ -405,7 +416,7 @@ public class TrainingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
             if (t == 1) {
                 sb.append(item.weight == null ? "—" : item.weight).append(" кг × ")
                         .append(item.reps == null ? "—" : item.reps).append(" × ")
-                        .append(item.setsCount == null ? "—" : item.setsCount);
+                        .append(shownSets(item));
 
             } else if (t == 2) {
                 // Показываем список подходов: "10, 10, 9, 8".
@@ -422,7 +433,7 @@ public class TrainingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
             } else if (t == 3) {
                 // Время × подходы
                 sb.append(formatTime(item.timeSeconds)).append(" × ")
-                        .append(item.setsCount == null ? "—" : item.setsCount).append(" подх.");
+                        .append(shownSets(item)).append(" подх.");
 
             } else if (t == 4) {
                 sb.append(item.distanceMeters == null ? "—" : item.distanceMeters).append(" м × ")
@@ -465,14 +476,13 @@ public class TrainingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
             }
 
             // Разбиваем на строки по 3.
-            final int PER_ROW = 3;
             boolean removable = values.size() > 1;
 
             LinearLayout currentRow = null;
             for (int i = 0; i < values.size(); i++) {
                 // Каждые 3 поля — новая строка.
-                if (i % PER_ROW == 0) {
-                    currentRow = new LinearLayout(repsContainer.getContext());
+                if (i == 0) {
+                    currentRow = new com.meltir.jym.util.WrapLayout(repsContainer.getContext(), null);
                     currentRow.setOrientation(LinearLayout.HORIZONTAL);
                     currentRow.setLayoutParams(new LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,

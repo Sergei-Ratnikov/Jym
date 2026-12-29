@@ -133,14 +133,14 @@ public class HistoryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 TextView values = row.findViewById(R.id.text_values);
 
                 if (d.skipped) {
+                    marker.setVisibility(View.VISIBLE);
                     marker.setText("✕");
                     marker.setAlpha(0.5f);
                     name.setAlpha(0.5f);
                     values.setText("(пропущено)");
                     values.setAlpha(0.5f);
                 } else {
-                    marker.setText("✓");
-                    marker.setAlpha(1f);
+                    marker.setVisibility(View.GONE);
                     name.setAlpha(1f);
                     values.setAlpha(0.7f);
                     values.setText(d.formatValues());

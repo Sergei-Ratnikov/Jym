@@ -142,8 +142,17 @@ public class Repository {
     /**
      * Обновить упражнение.
      */
-    public void updateExercise(Exercise exercise) {
-        executor.execute(() -> exerciseDao.update(exercise));
+    public void updateExercise(Exercise exercise, Callback<Boolean> callback) {
+        executor.execute(() -> {
+            for (Exercise other : exerciseDao.getAllIncludingArchivedSync()) {
+                if (other.id != exercise.id && other.name.trim().equalsIgnoreCase(exercise.name)) {
+                    callback.onResult(false);
+                    return;
+                }
+            }
+            exerciseDao.update(exercise);
+            callback.onResult(true);
+        });
     }
 
     /**
@@ -694,7 +703,11 @@ public class Repository {
 
     /** Синхронно получить последние значения для упражнения. */
     public WorkoutExercise getLastValuesForExerciseSync(int exerciseId) {
-        return workoutExerciseDao.getLastValuesForExercise(exerciseId);
+        WorkoutExercise last = workoutExerciseDao.getLastValuesForExercise(exerciseId);
+        if (last != null && last.setsCount == null) {
+            last.setsCount = workoutExerciseDao.getLastSetsCount(exerciseId);
+        }
+        return last;
     }
 
     /** Синхронно получить ID custom-упражнений. */

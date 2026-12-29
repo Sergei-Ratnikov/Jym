@@ -107,6 +107,17 @@ public class TrainingViewModel extends AndroidViewModel {
     /**
      * Есть ли сейчас активные упражнения (для диалога смены сета).
      */
+    /** Активные упражнения, у которых не указаны подходы. */
+    public List<String> getNamesWithoutSets() {
+        List<String> names = new ArrayList<>();
+        for (ExerciseItem it : allItems) {
+            if (it.isActive && it.exercise.type != 4 && it.toWorkoutExercise().setsCount == null) {
+                names.add(it.exercise.name);
+            }
+        }
+        return names;
+    }
+
     public boolean isAnyActivated() {
         return Boolean.TRUE.equals(hasActiveExercises.getValue());
     }
@@ -146,6 +157,12 @@ public class TrainingViewModel extends AndroidViewModel {
             new Handler(Looper.getMainLooper()).post(() -> {
                 availableForAll.clear();
                 availableForAll.addAll(allActive);
+                // Подхватываем новые названия в уже загруженной тренировке.
+                for (Exercise e : allActive) {
+                    for (ExerciseItem it : allItems) {
+                        if (it.exercise.id == e.id) it.exercise = e;
+                    }
+                }
                 rebuildList();
             });
         }).start();
@@ -498,6 +515,7 @@ public class TrainingViewModel extends AndroidViewModel {
                 putNullable(obj, "timeSeconds", it.timeSeconds);
                 putNullable(obj, "distanceMeters", it.distanceMeters);
                 putNullable(obj, "level", it.level);
+                obj.put("repsList", new JSONArray(it.repsList));
                 arr.put(obj);
             }
             root.put("activeItems", arr);
@@ -561,6 +579,7 @@ public class TrainingViewModel extends AndroidViewModel {
                         found.sourceBlock = sourceBlock;
                         found.setPosition = setPos;
                         found.isTemplate = false;
+                        found.applyLastValues(repository.getLastValuesForExerciseSync(exId));
                         allItems.add(found);
                     }
 
@@ -573,6 +592,13 @@ public class TrainingViewModel extends AndroidViewModel {
                     found.timeSeconds = getNullable(obj, "timeSeconds");
                     found.distanceMeters = getNullable(obj, "distanceMeters");
                     found.level = getNullable(obj, "level");
+                    JSONArray list = obj.optJSONArray("repsList");
+                    if (list != null) {
+                        found.repsList.clear();
+                        for (int j = 0; j < list.length(); j++) {
+                            found.repsList.add(list.isNull(j) ? null : list.getInt(j));
+                        }
+                    }
                 }
 
                 // 3. Восстанавливаем накопленное время и счётчик.
